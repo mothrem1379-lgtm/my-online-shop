@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MarketPlus | فروشگاه اینترنتی</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial;background:#f5f6fa;color:#222}
+header{background:#14213d;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:27px;font-weight:bold;color:#ff9f1c}
+header input{padding:12px;border:0;border-radius:8px;width:280px;max-width:100%}
+button{cursor:pointer;border:0;border-radius:8px;padding:11px 17px;background:#ff9f1c;color:#172033;font-weight:bold}
+.hero{margin:25px auto;width:90%;padding:45px 25px;background:linear-gradient(120deg,#14213d,#31558a);color:white;border-radius:18px;text-align:center}
+.hero h1{font-size:32px}
+.categories{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:25px}
+.categories button{background:white;border:1px solid #ddd}
+main{width:90%;margin:auto}
+h2{margin:30px 0 20px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.card{background:white;padding:15px;border-radius:14px;text-align:center;box-shadow:0 3px 12px #0000000c}
+.card img{width:100%;height:160px;object-fit:contain}
+.price{color:#e76f00;font-weight:bold;font-size:18px}
+.card button{width:100%;margin-top:10px}
+#cart{background:white;padding:20px;margin:30px auto;border-radius:15px}
+footer{text-align:center;background:#14213d;color:white;padding:25px;margin-top:40px}
+@media(max-width:600px){header{justify-content:center}header input{width:100%}.hero h1{font-size:24px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">MarketPlus 🛍️</div>
+<input id="search" placeholder="جستجوی محصولات..." oninput="render()">
+<button onclick="showCart()">🛒 سبد خرید (<span id="count">0</span>)</button>
+</header>
+
+<section class="hero">
+<h1>به مارکت پلاس خوش آمدید</h1>
+<p>هر چیزی که نیاز داری، اینجا پیدا می‌کنی!</p>
+<button onclick="document.getElementById('shop').scrollIntoView()">مشاهده محصولات</button>
+</section>
+
+<div class="categories">
+<button onclick="setCategory('همه')">همه محصولات</button>
+<button onclick="setCategory('دیجیتال')">📱 دیجیتال</button>
+<button onclick="setCategory('پوشاک')">👕 پوشاک</button>
+<button onclick="setCategory('خانه')">🏠 خانه</button>
+<button onclick="setCategory('زیبایی')">💄 زیبایی</button>
+</div>
+
+<main id="shop">
+<h2>⭐ محصولات فروشگاه</h2>
+<div class="products" id="products"></div>
+
+<section id="cart">
+<h2>🛒 سبد خرید شما</h2>
+<div id="cartItems">سبد خرید خالی است.</div>
+<h3 id="total">مجموع: ۰ تومان</h3>
+</section>
+</main>
+
+<footer>
+<h3>MarketPlus</h3>
+<p>تجربه‌ای آسان و لذت‌بخش از خرید آنلاین</p>
+<p>تمام حقوق محفوظ است.</p>
+</footer>
+
+<script>
+const items=[
+{name:"گوشی هوشمند",price:12500000,cat:"دیجیتال",img:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400"},
+{name:"هدفون بی‌سیم",price:1850000,cat:"دیجیتال",img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400"},
+{name:"ساعت هوشمند",price:2300000,cat:"دیجیتال",img:"https
